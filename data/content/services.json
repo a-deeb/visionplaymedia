@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Ecommerce Development",
+    "description": "Custom online stores built for conversion and growth",
+    "features": [
+      "Shopify & WooCommerce",
+      "Custom Marketplaces",
+      "Mobile-First Design",
+      "Payment Integration"
+    ]
+  },
+  {
+    "title": "Multi-Platform Selling",
+    "description": "Expand your reach across all major marketplaces",
+    "features": [
+      "eBay Store Setup",
+      "Amazon FBA",
+      "Walmart Marketplace",
+      "Etsy Integration"
+    ]
+  },
+  {
+    "title": "Canadian Shipping Brokerage",
+    "description": "Streamlined shipping solutions for Canadian businesses",
+    "features": [
+      "Customs Clearance",
+      "Multi-Carrier Options",
+      "Real-time Tracking",
+      "Cost Optimization"
+    ]
+  },
+  {
+    "title": "Ecommerce Optimization",
+    "description": "Boost conversions and maximize your online revenue",
+    "features": [
+      "Conversion Rate Optimization",
+      "SEO & Marketing",
+      "Analytics & Reporting",
+      "Performance Tuning"
+    ]
+  }
+]

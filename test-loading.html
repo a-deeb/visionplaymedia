@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Screen Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .test-button:hover {
+            background: #0056b3;
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 4px;
+            background: #e9ecef;
+        }
+        
+        /* Loading Screen Styles */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+        
+        .loading-text h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .loading-text p {
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: #475569;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+        
+        .loading-progress {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            animation: loading 2s ease-in-out infinite;
+        }
+        
+        @keyframes loading {
+            0% { width: 0%; }
+            50% { width: 100%; }
+            100% { width: 0%; }
+        }
+        
+        .force-hidden {
+            display: none !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text">
+                <h2>Loading Test</h2>
+                <p>Testing loading screen functionality...</p>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Content -->
+    <div class="test-container">
+        <h1>Loading Screen Test Page</h1>
+        <p>This page tests the loading screen functionality to ensure it doesn't get stuck.</p>
+        
+        <div class="status" id="status">
+            <strong>Status:</strong> Loading screen should disappear automatically
+        </div>
+        
+        <div>
+            <button class="test-button" onclick="showLoading()">Show Loading Screen</button>
+            <button class="test-button" onclick="hideLoading()">Hide Loading Screen</button>
+            <button class="test-button" onclick="forceHide()">Force Hide</button>
+            <button class="test-button" onclick="checkStatus()">Check Status</button>
+        </div>
+        
+        <div class="status" id="debug-info">
+            <strong>Debug Info:</strong> Check console for detailed logs
+        </div>
+    </div>
+
+    <script>
+        // Loading screen management
+        const loadingScreen = document.getElementById('loading-screen');
+        const statusDiv = document.getElementById('status');
+        const debugDiv = document.getElementById('debug-info');
+        
+        function updateStatus(message) {
+            statusDiv.innerHTML = `<strong>Status:</strong> ${message}`;
+            console.log(message);
+        }
+        
+        function updateDebug(message) {
+            debugDiv.innerHTML = `<strong>Debug Info:</strong> ${message}`;
+            console.log(message);
+        }
+        
+        // Function to hide loading screen
+        function hideLoading() {
+            if (!loadingScreen || !loadingScreen.parentNode) {
+                updateStatus('Loading screen already removed');
+                return;
+            }
+            
+            updateStatus('Hiding loading screen...');
+            loadingScreen.classList.add('hidden');
+            
+            setTimeout(() => {
+                if (loadingScreen && loadingScreen.parentNode) {
+                    loadingScreen.parentNode.removeChild(loadingScreen);
+                    updateStatus('Loading screen removed from DOM');
+                }
+            }, 500);
+        }
+        
+        // Function to show loading screen
+        function showLoading() {
+            if (loadingScreen) {
+                updateStatus('Loading screen already exists');
+                return;
+            }
+            
+            const newLoadingScreen = document.createElement('div');
+            newLoadingScreen.id = 'loading-screen';
+            newLoadingScreen.className = 'loading-screen';
+            newLoadingScreen.innerHTML = `
+                <div class="loading-content">
+                    <div class="loading-text">
+                        <h2>Loading Test</h2>
+                        <p>Testing loading screen functionality...</p>
+                        <div class="loading-bar">
+                            <div class="loading-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(newLoadingScreen);
+            updateStatus('Loading screen created and shown');
+        }
+        
+        // Function to force hide loading screen
+        function forceHide() {
+            if (loadingScreen) {
+                loadingScreen.classList.add('force-hidden');
+                updateStatus('Loading screen force hidden');
+            } else {
+                updateStatus('No loading screen to hide');
+            }
+        }
+        
+        // Function to check loading screen status
+        function checkStatus() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                const isHidden = loadingScreen.classList.contains('hidden');
+                const isForceHidden = loadingScreen.classList.contains('force-hidden');
+                const isVisible = loadingScreen.style.display !== 'none';
+                
+                updateDebug(`Loading screen exists: true, Hidden: ${isHidden}, Force hidden: ${isForceHidden}, Visible: ${isVisible}`);
+            } else {
+                updateDebug('Loading screen does not exist in DOM');
+            }
+        }
+        
+        // Auto-hide loading screen
+        function autoHide() {
+            updateStatus('Setting up auto-hide for loading screen...');
+            
+            // Hide immediately if page is already loaded
+            if (document.readyState === 'complete') {
+                updateStatus('Page already loaded, hiding loading screen immediately');
+                hideLoading();
+                return;
+            }
+            
+            // Hide on page load
+            window.addEventListener('load', () => {
+                updateStatus('Page load event fired, hiding loading screen');
+                setTimeout(hideLoading, 300);
+            });
+            
+            // Fallback timeout
+            setTimeout(() => {
+                updateStatus('Fallback timeout reached, forcing loading screen hide');
+                hideLoading();
+            }, 2000);
+            
+            // Emergency timeout
+            setTimeout(() => {
+                if (loadingScreen && loadingScreen.parentNode) {
+                    updateStatus('Emergency timeout: forcing loading screen removal');
+                    loadingScreen.classList.add('force-hidden');
+                    setTimeout(() => {
+                        if (loadingScreen && loadingScreen.parentNode) {
+                            loadingScreen.parentNode.removeChild(loadingScreen);
+                            updateStatus('Loading screen emergency removed');
+                        }
+                    }, 100);
+                }
+            }, 5000);
+            
+            // Hide on user interaction
+            const hideOnInteraction = () => {
+                updateStatus('User interaction detected, hiding loading screen');
+                hideLoading();
+                document.removeEventListener('click', hideOnInteraction);
+                document.removeEventListener('keydown', hideOnInteraction);
+                document.removeEventListener('scroll', hideOnInteraction);
+            };
+            
+            document.addEventListener('click', hideOnInteraction);
+            document.addEventListener('keydown', hideOnInteraction);
+            document.addEventListener('scroll', hideOnInteraction);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStatus('DOM loaded, initializing loading screen management...');
+            autoHide();
+        });
+        
+        // Global functions for testing
+        window.hideLoading = hideLoading;
+        window.showLoading = showLoading;
+        window.forceHide = forceHide;
+        window.checkStatus = checkStatus;
+    </script>
+</body>
+</html>
